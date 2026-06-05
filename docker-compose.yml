@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  knowledgegpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: knowledgegpt
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_db:/app/chroma_db          # Persist vector DB between restarts
+      - ./backend:/app/backend:ro            # Mount source for live-reload (dev)
+      - ./frontend:/app/frontend:ro
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MODEL_NAME=${MODEL_NAME:-gpt-4o}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - DEBUG=${DEBUG:-false}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  chroma_data:
