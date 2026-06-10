@@ -9,7 +9,7 @@ from collections import defaultdict
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 
-from ..config import settings
+from config import settings
 
 logger = logging.getLogger(__name__)
 
