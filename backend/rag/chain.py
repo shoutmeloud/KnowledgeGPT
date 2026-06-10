@@ -8,7 +8,7 @@ from typing import Optional
 
 from openai import OpenAI
 
-from ..config import settings
+from config import settings
 from .retrieval import retrieve_relevant_chunks, get_document_list, delete_document_by_source, get_knowledge_base_stats
 
 logger = logging.getLogger(__name__)

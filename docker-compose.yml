@@ -10,8 +10,8 @@ services:
       - "8000:8000"
     volumes:
       - ./chroma_db:/app/chroma_db          # Persist vector DB between restarts
-      - ./backend:/app/backend:ro            # Mount source for live-reload (dev)
-      - ./frontend:/app/frontend:ro
+      - ./backend:/app/backend                # Mount source for live-reload (dev)
+      - ./frontend:/app/frontend
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - MODEL_NAME=${MODEL_NAME:-gpt-4o}

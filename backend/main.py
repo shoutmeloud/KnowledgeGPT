@@ -227,7 +227,9 @@ async def knowledge_base_stats():
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
 
 if os.path.exists(FRONTEND_DIR):
-    app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")
+    assets_dir = os.path.join(FRONTEND_DIR, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
 
     @app.get("/", include_in_schema=False)
     async def serve_frontend():
